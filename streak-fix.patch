@@ -1,0 +1,23 @@
+--- a/MainActivity.kt	2026-12-04 19:56:28.482595624 +0000
++++ b/MainActivity.kt	2026-12-04 19:56:28.494512840 +0000
+@@ -637,7 +637,7 @@
+         while (events.hasNextEvent()) {
+             events.getNextEvent(ev)
+             val pkg = ev.packageName ?: continue
+-            if (!MINECRAFT_PACKAGES.contains(pkg)) continue
++            if (!GAME_PACKAGES.contains(pkg)) continue
+             val key = pkg + "/" + (ev.className ?: "")
+             when (ev.eventType) {
+                 UsageEvents.Event.ACTIVITY_RESUMED -> {
+@@ -698,5 +698,11 @@
+             "com.mojang.minecraftpe",
+             "com.mojang.minecraftpe.preview"
+         )
++        // Everything that counts as "playing" for the streak: Minecraft AND Flarial.
++        // (Same list the Stats screen already uses, so the two now always agree.)
++        private val GAME_PACKAGES = MINECRAFT_PACKAGES + setOf(
++            "xyz.flarial.client",
++            "com.flarialmc.flarial_launcher"
++        )
+     }
+ }
